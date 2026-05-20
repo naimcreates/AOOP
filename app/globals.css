@@ -1,26 +1,237 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html{
+  scroll-behavior:smooth;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+body{
+  background:#02110d;
+  color:white;
+  overflow-x:hidden;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+/* Main background */
+.main-bg{
+  background:
+  radial-gradient(circle at top left, rgba(0,255,170,0.12), transparent 25%),
+  radial-gradient(circle at bottom right, rgba(0,255,200,0.08), transparent 25%),
+  #02110d;
+}
+
+/* Glass effect */
+.glass{
+  background:rgba(255,255,255,0.04);
+  backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,0.06);
+}
+
+/* Neon glow */
+.neon-border{
+  border:1px solid rgba(0,255,174,0.35);
+  box-shadow:0 0 18px rgba(0,255,174,0.08);
+}
+
+/* Hover animation */
+.hover-card{
+  transition:all 0.3s ease;
+}
+
+.hover-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 0 25px rgba(0,255,174,0.14);
+}
+
+/* Sidebar active */
+.active-menu{
+  background:rgba(0,255,174,0.12);
+  border:1px solid rgba(0,255,174,0.4);
+  color:#00ffae;
+  box-shadow:0 0 18px rgba(0,255,174,0.12);
+}
+
+/* Smooth button */
+.smooth-btn{
+  transition:0.3s;
+}
+
+.smooth-btn:hover{
+  transform:scale(1.03);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar{
+  width:6px;
+}
+
+::-webkit-scrollbar-thumb{
+  background:#00ffae55;
+  border-radius:20px;
+}
+/* Floating animation */
+@keyframes floatCard{
+  0%{
+    transform:translateY(0px);
+  }
+
+  50%{
+    transform:translateY(-6px);
+  }
+
+  100%{
+    transform:translateY(0px);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.float-card{
+  animation:floatCard 4s ease-in-out infinite;
+}
+
+/* Glow pulse */
+@keyframes glowPulse{
+  0%{
+    box-shadow:0 0 10px rgba(0,255,174,0.1);
+  }
+
+  50%{
+    box-shadow:0 0 30px rgba(0,255,174,0.25);
+  }
+
+  100%{
+    box-shadow:0 0 10px rgba(0,255,174,0.1);
+  }
+}
+
+.glow-pulse{
+  animation:glowPulse 3s infinite;
+}
+
+/* Rain animation */
+@keyframes rainDrop{
+  0%{
+    transform:translateY(-10px);
+    opacity:0;
+  }
+
+  100%{
+    transform:translateY(100px);
+    opacity:1;
+  }
+}
+
+.rain-drop{
+  animation:rainDrop linear infinite;
+}
+
+/* Floating particles */
+@keyframes floatParticle{
+  0%{
+    transform:translateY(0px);
+    opacity:0.2;
+  }
+
+  50%{
+    transform:translateY(-20px);
+    opacity:0.6;
+  }
+
+  100%{
+    transform:translateY(0px);
+    opacity:0.2;
+  }
+}
+
+.particle{
+  position:absolute;
+  border-radius:999px;
+  background:rgba(0,255,174,0.12);
+  animation:floatParticle infinite ease-in-out;
+}
+/* Smooth dashboard interaction */
+.dashboard-card{
+  transition:all 0.35s ease;
+}
+
+.dashboard-card:hover{
+  transform:
+    translateY(-6px)
+    scale(1.01);
+
+  box-shadow:
+    0 0 25px rgba(0,255,174,0.12);
+}
+/* Animated dashboard background */
+@keyframes gradientMove{
+  0%{
+    background-position:0% 50%;
+  }
+
+  50%{
+    background-position:100% 50%;
+  }
+
+  100%{
+    background-position:0% 50%;
+  }
+}
+
+.animated-bg{
+  background:
+    linear-gradient(
+      -45deg,
+      #02110d,
+      #04261d,
+      #052f24,
+      #03110d
+    );
+
+  background-size:400% 400%;
+  animation:gradientMove 15s ease infinite;
+}
+
+/* AQI breathing glow */
+@keyframes breathe{
+  0%{
+    transform:scale(1);
+    box-shadow:0 0 20px rgba(255,165,0,0.2);
+  }
+
+  50%{
+    transform:scale(1.03);
+    box-shadow:0 0 40px rgba(255,165,0,0.45);
+  }
+
+  100%{
+    transform:scale(1);
+    box-shadow:0 0 20px rgba(255,165,0,0.2);
+  }
+}
+
+.breathe{
+  animation:breathe 3s infinite ease-in-out;
+}
+
+/* Real floating card */
+@keyframes floatingCard{
+  0%{
+    transform:translateY(0px);
+  }
+
+  50%{
+    transform:translateY(-10px);
+  }
+
+  100%{
+    transform:translateY(0px);
+  }
+}
+
+.real-float{
+  animation:floatingCard 5s ease-in-out infinite;
 }
